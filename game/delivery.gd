@@ -64,6 +64,7 @@ func setup(settings:Dictionary, show_art:bool=true, as_replica:bool=false):
 	replica=as_replica
 	route=load("res://art/world/route.gd").new()
 	add_child(route)
+	route.run_seed=config.get("seed",0)
 	route.setup(level,visual)
 	limit=45.0+absf(route.goal.z)*1.6
 	props=Props.new()
@@ -321,7 +322,7 @@ func _assistant(slot:int,leader:Dictionary) -> Dictionary:
 	packet.move=Vector2(motion.x,motion.z).limit_length()
 	return packet
 
-func _command(cmd:int):
+func _command(cmd:int,caller:int=0):
 	if cmd<=0: return
 	if cmd<=7 and robot>=0:
 		order=cmd
@@ -337,17 +338,22 @@ func _command(cmd:int):
 			for p in movers: release(p,false)
 			spawn((item+1)%30,at)
 		11:
-			var p=movers[0 if robot!=0 else 1]
+			var p=movers[caller]
 			p.hero=(p.hero+1)%4
 			if visual: p.create_actor()
 
-func _add_crate(pos:Vector3):
+func _add_crate(pos:Vector3,falling:=false):
 	if extra.size()>=24: return
 	pos.y=route.floor_height(pos.x,pos.z)
 	extra.append(pos)
 	props.put("crate",pos,0)
+	if falling: props.fall_from_sky(props.bodies.size()-1,pos.y)
 
 func _interact(p):
+	if props.open_near(cargo.position if p.held else p.position+Vector3.UP):
+		event("open",p)
+		announce("Вратата е отворена")
+		return
 	if smash(p,1.6,2 if thick else 1): return
 	if p.held:
 		if smash(cargo,1.6,1,p): return
@@ -356,6 +362,7 @@ func _interact(p):
 	else:
 		var other=movers[1-movers.find(p)]
 		if p.position.distance_to(other.position)<2.2:
+			p.helping=1.2
 			other.velocity+=(p.position-other.position).normalized()*4.0
 			other.down=0
 			announce("Подадена ръка")
@@ -378,7 +385,7 @@ func _effects(dt:float):
 	if chaos==12 and time>extra_spawn_time:
 		extra_spawn_time=time+1.4
 		var point:Vector3=cargo.position+Vector3(randf_range(-2,2),0,-2.0)
-		_add_crate(point)
+		_add_crate(point,true)
 		event("hit",movers[0],0.4)
 
 func advance(dt:float,commands:Array,ai:int):
@@ -387,10 +394,14 @@ func advance(dt:float,commands:Array,ai:int):
 	robot=ai
 	danger=maxf(0,danger-dt*3)
 	route.advance(time)
+	props.doors(dt)
+	props.advance_drops(dt)
 	_effects(dt)
-	if chaos==8: commands.reverse()
-	for cmd in commands:
-		_command(cmd.command)
+	if chaos==8:
+		if ai>=0: ai=1-ai
+		commands.reverse()
+	for slot in 2:
+		_command(commands[slot].command,slot)
 	if ai>=0: commands[ai]=_assistant(ai,commands[1-ai])
 	var turn:=0.0
 	for i in 2:
@@ -464,9 +475,16 @@ func finish(success:bool):
 	cargo.freeze=true
 	ended.emit(result)
 
+func _rain()->Array:
+	var heights=[]
+	for i in extra.size():
+		var idx=props.bodies.size()-extra.size()+i
+		heights.append([idx,props.bodies[idx].position.y])
+	return heights
+
 func snapshot() -> Dictionary:
 	return {"t":time,"p":[movers[0].pack(),movers[1].pack()],"ct":cargo.transform,"cc":cargo.snapshot(),
-		"item":item,"d":props.destroyed.duplicate(),"x":extra.duplicate(),"m":hint,"ch":chaos,
+		"item":item,"rain":_rain(),"d":props.destroyed.duplicate(),"o":props.opened.duplicate(),"x":extra.duplicate(),"m":hint,"ch":chaos,
 		"cp":checkpoint,"events":cues.duplicate(),"r":result}
 
 func show_state(state:Dictionary,weight:float,play_sound:=true):
@@ -480,7 +498,11 @@ func show_state(state:Dictionary,weight:float,play_sound:=true):
 	cargo.transform=cargo.transform.interpolate_with(state.ct,weight)
 	cargo.apply_snapshot(state.cc)
 	while extra.size()<state.x.size(): _add_crate(state.x[extra.size()])
+	for pair in state.get("rain",[]):
+		if pair[0]<props.bodies.size(): props.bodies[pair[0]].position.y=pair[1]
 	if props.destroyed!=state.d: props.restore(state.d)
+	if props.opened!=state.o: props.set_doors(state.o)
+	props.doors(1.0/60.0)
 	if play_sound:
 		for entry in state.events:
 			if entry[0]>last_event:

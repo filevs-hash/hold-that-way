@@ -52,6 +52,8 @@ func bake(label: String, parent: Node3D = self, shadows := true) -> MeshInstance
 	arr[Mesh.ARRAY_INDEX] = _faces
 	var result := MeshInstance3D.new()
 	result.name = label
+	if label.begins_with("District") or label=="Ceiling":
+		result.visibility_range_end=57.0
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arr)
 	mesh.surface_set_material(0,_material)

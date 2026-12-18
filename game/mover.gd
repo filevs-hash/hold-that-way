@@ -13,6 +13,7 @@ var stamina := 100.0
 var down := 0.0
 var stumble := 0.0
 var step := 0.0
+var helping:=0.0
 var hanging := 0.0
 var actor
 var hull:CollisionShape3D
@@ -59,6 +60,7 @@ func _resize(low:bool):
 
 func move_tick(dt:float, input:Dictionary, world):
 	var old_pos := position
+	set_collision_mask_value(3,not held and world.grips==0 and world.item!=16)
 	skill = maxf(0,skill-dt)
 	cooldown = maxf(0,cooldown-dt)
 	down = maxf(0,down-dt)
@@ -88,7 +90,7 @@ func move_tick(dt:float, input:Dictionary, world):
 		if error.length() > reach+0.65:
 			world.release(self,true)
 		elif absf(input.turn) > 0.01:
-			target += world.axis().cross(Vector3.UP)*(-input.turn*side)*world.span()*1.45
+			target += world.axis().cross(Vector3.UP)*(input.turn*side)*world.span()*1.45
 	if input.special and cooldown <= 0 and down <= 0:
 		skill = [0.44,0.51,6.0,3.8][hero]
 		cooldown = [7.0,8.0,11.0,7.5][hero]
@@ -113,6 +115,14 @@ func move_tick(dt:float, input:Dictionary, world):
 	if is_on_floor() and input.jump and down <= 0:
 		velocity.y = (7.5 if terrain=="jelly" else 4.65) * (1.25 if world.thin else 1.0)
 		world.event("jump",self)
+	if helping>0:
+		helping-=dt
+		var partner=world.movers[1-world.movers.find(self)]
+		var separation:Vector3=position-partner.position
+		if held or separation.length()>2.7: helping=0.0
+		elif separation.length()>0.86:
+			partner.velocity+=separation.normalized()*dt*28
+			partner.velocity.y=clampf(partner.velocity.y+0.22,-1.2,3.8)
 	if input.interact and not is_on_floor() and is_on_wall() and not held:
 		hanging = 1.1
 	if hanging > 0:
@@ -127,6 +137,10 @@ func move_tick(dt:float, input:Dictionary, world):
 		world.fall(self,-basis.z*impact*0.35)
 	for idx in get_slide_collision_count():
 		var other = get_slide_collision(idx).get_collider()
+		if other==world.cargo and not held and target.length()>0.2:
+			var normal=get_slide_collision(idx).get_normal()
+			var push=maxf(0.0,-target.dot(normal))
+			world.cargo.apply_central_impulse(-normal*push*Rules.WEIGHT[hero]*dt*1.7)
 		if other is CharacterBody3D and target.length() > 4.6 and down <= 0 and other.down <= 0:
 			world.fall(other,target*0.65)
 		elif other and other.has_meta("prop") and (skill>0 and hero<2 or run):
@@ -157,12 +171,16 @@ func animate(dt:float,world):
 		var hand:Vector3 = world.handle(self)
 		aim = hand - basis.x*0.18
 		other = hand + basis.x*0.18
+	elif helping>0:
+		var mate=world.movers[1-world.movers.find(self)]
+		aim=mate.position+Vector3.UP*0.97
+		other=aim+basis.x*0.2
 	actor.scale = Vector3.ONE*(1.38 if world.chaos==10 else (0.68 if world.chaos==11 else 1.0))
 	actor.big_head(1.65 if world.chaos==2 else 1.0)
 	actor.pose(dt,Vector2(velocity.x,velocity.z).length(),aim,other,motion)
 
 func pack() -> Array:
-	return [position,rotation.y,velocity,motion,held,raise_by,cooldown,stamina,grip_z,hero,skill]
+	return [position,rotation.y,velocity,motion,held,raise_by,cooldown,stamina,grip_z,hero,skill,helping]
 
 func unpack(a:Array,alpha:float):
 	position = position.lerp(a[0],alpha)
@@ -178,3 +196,4 @@ func unpack(a:Array,alpha:float):
 		hero = a[9]
 		if actor: create_actor()
 	skill = a[10]
+	helping=a[11]

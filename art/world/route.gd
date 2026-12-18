@@ -5,6 +5,7 @@ extends "res://art/world/diorama.gd"
 var goal: Vector3
 var waypoints: Array[Vector3] = []
 var props: Array = []
+var run_seed := 0
 var _world: int
 var _rank: int
 var _spans: Array[Dictionary] = []
@@ -93,8 +94,9 @@ func _rise(i: int, count: int) -> float:
 func _offset(i: int) -> float:
 	if _world==0 and _rank==0:
 		return 0.0
-	var fn := _rank%5
+	var fn := (_rank + run_seed)%5
 	var amp := 1.1 + 0.25*(_rank/3) + 0.06*_world
+	if run_seed: return amp*sin(0.5*run_seed + i*(1.07+0.07*(run_seed%12)))
 	match fn:
 		0: return amp*sin(2.2*i+_world)
 		1: return amp*[-1.0,0.0,1.0,0.0][i%4]
@@ -224,7 +226,10 @@ func _deck(s: float,length: float,base: float,rise: float,skin: String,i: int):
 
 func _rules(i: int,s: float,base: float,rise: float,lane: float):
 	if is_zero_approx(rise):
-		var side := 1 if (i+_rank)%2 else -1
+		var side := 1 if (i+_rank+run_seed)%2 else -1
+		if _world==0:
+			props.append(["shelf" if i%4==0 else "frame",Vector3(5.43*side,base,-s-1.6),-side*PI/2])
+			props.append(["lamp" if i%4==0 else "bucket",Vector3(-4.36*side,base,-s-6.57),0.0])
 		props.append([["pot","chair","crate","table","pipe"][(i+_rank+_world)%5],Vector3(-3.78*side,base,-s-3.8),0.23*side])
 		if _rank>2 or _world>0:
 			props.append([["glass","door","fence","crate"][(i+_world+_rank)%4],Vector3(lane+side*2.93,base,-s-8),0.0])
@@ -270,7 +275,7 @@ func _district(i: int,count: int,s: float,base: float,rise: float,lane: float):
 	var side := 1 if (i+_rank+_world)%2==0 else -1
 	var center := Vector3(0,base+rise/2,-s-6)
 	var grade := atan2(rise,LENGTH)
-	var variant := posmod(i+_rank,4)
+	var variant := posmod(i+_rank+run_seed,4)
 	var span := Vector2(LENGTH,rise).length()
 	var cross := center+Vector3(lane,rise*0.18,-2.16)
 	push(center,0,0,grade)
@@ -348,8 +353,8 @@ func _district(i: int,count: int,s: float,base: float,rise: float,lane: float):
 				_bag(RED)
 				bake("LostLuggage",bag)
 		6:
-			var hammer := _dynamic(cross+Vector3(2.56*side,5,0),O,1.45+pulse,i)
-			_motion[-1].rock = Z*0.84
+			var hammer := _dynamic(cross+Vector3(3.84*side,5.13,0),O,1.12+pulse,i)
+			_motion[-1].rock = Z*0.63
 			_hull(-Y*4.04,Vector3(2.212,1.861,1.899),hammer)
 			beam(O,-Y*4.04,0.245,0xff9834)
 			beam(-Y*4.04-X*1.126,-Y*4.04+X*1.126,0.899,0xd73067,12)
@@ -691,7 +696,14 @@ func _residence(i: int,count: int,s: float,base: float,rise: float,lane: float):
 		var y := base
 		var z := -s-8.13
 		if i%4==0:
-			props.append(["door",Vector3(lane,y,z),0.0])
+			for direction in [-1,1]:
+				props.append(["door",Vector3(lane+direction*1.20,y,z),0.0])
+				block(Vector3(lane+direction*2.47,y+1.24,z),Vector3(0.14,2.48,0.26),WOOD)
+				block(Vector3(lane+direction*2.80,y+1.23,z),Vector3(0.54,2.46,0.18),paint)
+			block(Vector3(lane,y+2.46,z),Vector3(5.1,0.14,0.27),WOOD)
+			block(Vector3(lane,y+3.33,z),Vector3(6.11,1.62,0.17),0xe8c390)
+			for k in range(-2,3):
+				block(Vector3(lane+k*0.94,y+2.94,z+0.12),Vector3(0.87,0.63,0.06),0x6daaa7)
 		var passage := 3.02 if _rank<4 else 2.77
 		for side in [-1,1]:
 			var edge: float = lane+side*passage
