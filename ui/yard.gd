@@ -18,7 +18,7 @@ func setup(profile):
 	couch.setup(0,true,true)
 	couch.collision_layer=0
 	couch.collision_mask=0
-	couch.position=Vector3(0.94,0.51,0)
+	couch.position=Vector3(0.94,0.51,-0.08)
 	# Scale the upholstery instead of the physics body of the menu prop.
 	for piece in couch.get_children():
 		if piece is Node3D and not piece is CollisionShape3D:
@@ -51,7 +51,7 @@ func _pose(dt:float,instant:bool):
 	for i in 4:
 		var a=crew[i]
 		var selected=show_hero==i
-		a.position.z=lerpf(a.position.z,1.52 if selected else 0.1,k)
+		a.position.z=lerpf(a.position.z,1.52 if selected else (0.18 if i==0 else 0.10),k)
 		a.position.y=lerpf(a.position.y,-0.23 if flop else 0.0,k)
 		a.pose(dt,0,Vector3.INF,Vector3.INF,"dance" if selected else ("fall" if flop else "sit"))
 		if selected:

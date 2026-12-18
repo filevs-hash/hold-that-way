@@ -125,6 +125,14 @@ func _test():
 		check(p.actor.rag and p.actor.rag.bodies.size()>=11 and p.stats.falls==1,"Physical fall "+str(id))
 		await frames(108)
 		check(p.down<=0 and p.motion!="fall","Get up "+str(id))
+	# Regression: when replacing a loaded scene, mover capsules must not
+	# sweep from the origin through the new furniture during setup.
+	for world in range(7):
+		app.menu.level=world*15
+		app.start_solo(0)
+		await frames(24)
+		check(app.session.game.cargo.health==100.0,"No spawn impact " + str(world))
+	app.menu.level=0
 	app.start_solo(4)
 	await frames(3)
 	tap(KEY_8)

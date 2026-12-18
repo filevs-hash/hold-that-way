@@ -1,0 +1,32 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Controls: 36 checks, 0 failures
+controls/test_hud.gd status 0
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Cargo checks: 30 models, 30 falls, 30 replicas, 9 special mechanics. Errors = 0
+art/cargo/test_cargo.gd status 0
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Actor tests • idle
+Actor tests • sit
+Actor tests • walk
+Actor tests • carry
+Actor tests • jump
+Actor tests • crouch
+Actor tests • special
+Actor tests • fall
+Actor tests • dance
+Actor tests • 4 heroes, 7 outfits, failures 0
+art/actors/check_tailor.gd status 0
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+audio: 44 clips, 176 unique voice lines
+audio: music and steps peak 0.45474338531494
+audio: role 0 voice peak 0.67065292596817 at 100.542587280273
+audio: role 1 voice peak 0.72466802597046 at 87.8860778808594
+audio: role 2 voice peak 0.77499848604202 at 92.4166870117188
+audio: role 3 voice peak 0.67574191093445 at 92.9886169433594
+audio: final mixed peak 0.74155396223068
+audio: OK
+audio/tools/test_audio.gd status 0

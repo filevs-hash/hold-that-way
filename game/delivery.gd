@@ -75,21 +75,23 @@ func setup(settings:Dictionary, show_art:bool=true, as_replica:bool=false):
 	spawn(config.get("item",Rules.cargo(level)),Vector3.ZERO)
 	for i in 2:
 		var actor=Mover.new()
+		# Place before entering the physics space. Starting a kinematic body at
+		# the origin and moving it out of the load can register a spurious hit.
+		actor.position=Vector3((i*2-1)*span(),0.05,0)
+		actor.rotation.y=(i*2-1)*PI/2.0
 		movers.append(actor)
 		add_child(actor)
 		actor.setup(config.players[i].hero,config.players[i].outfit,i*2-1,visual)
-		actor.position=Vector3(actor.side*span(),0.05,0)
-		actor.rotation.y=actor.side*PI/2.0
 	announce("Хвани своя край на товара",6.0)
 
 func spawn(id:int,at:Vector3):
 	if cargo: cargo.free()
 	item=id
 	cargo=Cargo.new()
+	cargo.position=at+Vector3.UP*(Cargo.Catalog.ITEMS[item][1].y+0.045)
 	add_child(cargo)
 	cargo.setup(item,visual,replica)
 	cargo_mass=cargo.mass
-	cargo.position=at+Vector3.UP*(cargo.half.y+0.045)
 	cargo.event.connect(_bump)
 	cargo.body_entered.connect(_contact)
 	if replica: cargo.collision_layer=0

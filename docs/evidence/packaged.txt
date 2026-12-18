@@ -1,0 +1,15 @@
+server Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ДРЪЖ ОТТАМ! • UDP 34623 • Сървърът е готов
+Старт • Българската панелка • 1
+Край • 57.6333333333313 • звезди 2
+
+owner Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+CODE [скрит]
+CLIENT PASS 57.6333333333313 100.0 2 (-0.908812, -10.80913, -120.504) 14
+
+guest Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+CODE [скрит]
+CLIENT PASS 57.6333333333313 100.0 2 (-0.908812, -10.80913, -120.504) 15

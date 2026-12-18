@@ -1,0 +1,77 @@
+server: Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+server: LISTENING
+owner: Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+owner: CODE [скрит]
+wrong: Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+wrong: REJECTED
+guest: Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+server: START 1
+owner: START 1
+guest: START 1
+guest: RETRYING
+server: PARTNER_GONE
+owner: PARTNER_GONE
+guest: REJOINED
+guest: START 1
+server: LOBBY
+owner: LOBBY
+guest: LOBBY
+server: START 2
+owner: START 2
+guest: START 2
+server: PASS server launches=2 ping=9
+owner: PASS owner launches=2 ping=7
+guest: PASS guest launches=3 ping=6
+server: LOBBY
+host: Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+host: CODE [скрит]
+host: LISTENING
+wrong: Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+wrong: REJECTED
+guest: Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+host: START 1
+guest: START 1
+guest: RETRYING
+host: PARTNER_GONE
+guest: REJOINED
+guest: START 1
+host: LOBBY
+guest: LOBBY
+host: START 2
+guest: START 2
+host: PASS host launches=2 ping=7
+guest: PASS guest launches=3 ping=6
+Both dedicated and LAN tests passed.
+server: Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+server: LISTENING
+owner: Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+owner: CODE [скрит]
+guest: Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+server: START server 1 goal=(0.0, -11.8, -123.0)
+server: TRACE 0.0 s  grip=0  pos=(0.0, 0.555, 0.0)
+owner: START owner 1 goal=(0.0, -11.8, -123.0)
+guest: START guest 1 goal=(0.0, -11.8, -123.0)
+guest: DROP_SOCKET (-0.015126, 0.990882, -4.147427)
+server: REJOINED, AI ticks=61
+guest: START guest 2 goal=(0.0, -11.8, -123.0)
+server: TRACE 4.0 s  grip=2  pos=(-0.026533, 0.990881, -9.037974)
+server: TRACE 8.0 s  grip=2  pos=(-0.074422, -0.434018, -18.0304)
+server: TRACE 12.0 s  grip=2  pos=(-0.09279, -1.96152, -24.35)
+server: TRACE 16.0 s  grip=2  pos=(-0.110783, -1.959123, -30.79321)
+server: TRACE 20.0 s  grip=2  pos=(-0.127452, -2.202089, -37.22126)
+server: TRACE 24.0 s  grip=2  pos=(-0.146188, -3.768109, -43.59278)
+server: TRACE 28.0 s  grip=2  pos=(-0.164763, -4.909126, -49.96333)
+server: TRACE 32.0 s  grip=2  pos=(-0.18314, -4.909122, -56.40678)
+server: TRACE 36.0 s  grip=2  pos=(-0.201518, -5.542573, -62.8105)
+server: TRACE 40.0 s  grip=2  pos=(-0.219914, -7.102211, -69.15501)
+server: TRACE 44.0 s  grip=2  pos=(-0.238332, -7.859122, -75.55048)
+server: TRACE 48.0 s  grip=2  pos=(-0.25823, -7.859122, -81.99335)
+server: TRACE 52.0 s  grip=2  pos=(-0.276609, -8.876669, -88.37325)
+server: TRACE 56.0 s  grip=2  pos=(-0.294912, -10.43633, -94.71766)
+server: TRACE 60.0 s  grip=2  pos=(-0.314029, -10.80912, -101.1377)
+server: TRACE 64.0 s  grip=2  pos=(-0.332558, -10.80912, -107.5805)
+server: TRACE 68.0 s  grip=2  pos=(-0.351206, -10.80913, -114.0239)
+server: PASS server pos=(-0.369055, -10.80914, -120.3593) time=71.950 stars=2 health=100.00 grips=4306 max_error=0.000000
+guest: PASS guest pos=(-0.369055, -10.80914, -120.3593) time=71.950 stars=2 health=100.00 grips=1064 max_error=0.000000
+owner: PASS owner pos=(-0.369055, -10.80914, -120.3593) time=71.950 stars=2 health=100.00 grips=1077 max_error=0.000000
+Two-client sofa delivery passed.

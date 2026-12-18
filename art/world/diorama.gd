@@ -161,6 +161,7 @@ func sign_text(p: Vector3, words: String, height: float, ink := INK):
 	label.modulate = pigment(ink)
 	label.shaded = false
 	label.double_sided = false
+	label.visibility_range_end = 29.0
 	add_child(label)
 
 func sunlight(sky: int, horizon: int, ambient: int, tint: int, density := 0.004):

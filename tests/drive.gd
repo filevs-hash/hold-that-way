@@ -48,6 +48,10 @@ func _physics_process(dt):
 		var ok=sim.result.get("success",false)
 		print("COURSE %03d %s   ticks %d pos %s item %d health %d drops %d"%[level+1,"PASS" if ok else "FAIL",tick,c.position,sim.item,c.health,a.stats.drops])
 		if not ok: bad.append(level+1)
+		if ok and OS.get_cmdline_user_args().size()==5:
+			var file=FileAccess.open(OS.get_cmdline_user_args()[4],FileAccess.WRITE)
+			file.store_var(sim.result)
+			file.close()
 		sim.queue_free()
 		sim=null
 		level+=1

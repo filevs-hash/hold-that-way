@@ -1,0 +1,24 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+home save=0 draw calls 89.0 triangles 249390.0
+selection save=0 draw calls 75.0 triangles 248092.0
+delivery save=0 draw calls 365.0 triangles 190044.0
+carry save=0 draw calls 207.0 triangles 177799.0
+Grabbed: 2
+results save=0 draw calls 91.0 triangles 180198.0
+heroes save=0 draw calls 65.0 triangles 242368.0
+badges save=0 draw calls 82.0 triangles 243894.0
+settings save=0 draw calls 81.0 triangles 246732.0
+guide save=0 draw calls 48.0 triangles 244324.0
+records save=0 draw calls 56.0 triangles 244202.0
+friends save=0 draw calls 64.0 triangles 245818.0
+wardrobe save=0 draw calls 54.0 triangles 242978.0
+world1 save=0 draw calls 209.0 triangles 126933.0
+world2 save=0 draw calls 184.0 triangles 105177.0
+world3 save=0 draw calls 199.0 triangles 147365.0
+world4 save=0 draw calls 194.0 triangles 132533.0
+world5 save=0 draw calls 198.0 triangles 155585.0
+world6 save=0 draw calls 207.0 triangles 116617.0

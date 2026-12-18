@@ -1,0 +1,32 @@
+PAIR 0 0
+COURSE 001 PASS   ticks 4463 pos (-0.0, -10.80914, -120.3462) item 1 health 100 drops 0
+PAIR 0 1
+COURSE 001 PASS   ticks 4377 pos (-0.001335, -10.80914, -120.3319) item 1 health 100 drops 0
+PAIR 0 2
+COURSE 001 PASS   ticks 3594 pos (-0.007806, -10.80913, -120.3488) item 1 health 100 drops 0
+PAIR 0 3
+COURSE 001 PASS   ticks 3605 pos (-0.009097, -10.80914, -120.3424) item 1 health 100 drops 0
+PAIR 1 0
+COURSE 001 PASS   ticks 4310 pos (0.001936, -10.80913, -120.353) item 1 health 100 drops 0
+PAIR 1 1
+COURSE 001 PASS   ticks 4167 pos (-0.000001, -10.80916, -120.3342) item 1 health 100 drops 0
+PAIR 1 2
+COURSE 001 PASS   ticks 3446 pos (-0.003366, -10.80913, -120.3285) item 1 health 100 drops 0
+PAIR 1 3
+COURSE 001 PASS   ticks 3468 pos (-0.005785, -10.80913, -120.3552) item 1 health 100 drops 0
+PAIR 2 0
+COURSE 001 PASS   ticks 3428 pos (0.01203, -10.80912, -120.3563) item 1 health 100 drops 0
+PAIR 2 1
+COURSE 001 PASS   ticks 3351 pos (0.003068, -10.80914, -120.3541) item 1 health 100 drops 0
+PAIR 2 2
+COURSE 001 PASS   ticks 2795 pos (0.0, -10.80914, -120.3621) item 1 health 100 drops 0
+PAIR 2 3
+COURSE 001 PASS   ticks 2886 pos (-0.000499, -10.80915, -120.3521) item 1 health 100 drops 0
+PAIR 3 0
+COURSE 001 PASS   ticks 3400 pos (0.012948, -10.80912, -120.3346) item 1 health 100 drops 0
+PAIR 3 1
+COURSE 001 PASS   ticks 3336 pos (0.002023, -10.80912, -120.3608) item 1 health 100 drops 0
+PAIR 3 2
+COURSE 001 PASS   ticks 2854 pos (0.000324, -10.80912, -120.3473) item 1 health 100 drops 0
+PAIR 3 3
+COURSE 001 PASS   ticks 2952 pos (0.0, -10.80914, -120.3362) item 1 health 100 drops 0

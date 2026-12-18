@@ -20,6 +20,8 @@ var opened := PackedInt32Array()
 var destroyed := PackedInt32Array()
 var scraps:Array = []
 var materials := {}
+var models := {}
+var dust:CPUParticles3D
 var visual:bool
 
 func piece(parent:Node3D, size:Vector3, center:Vector3, color:String, roundness:=0.0):
@@ -65,6 +67,9 @@ func put(kind:String,at:Vector3,yaw:float):
 	hull.shape.size=dims
 	body.add_child(hull)
 	if not visual: return
+	if models.has(kind):
+		_attach(body,models[kind])
+		return
 	var paint:String = DATA[kind][3]
 	match kind:
 		"bucket":
@@ -125,6 +130,68 @@ func put(kind:String,at:Vector3,yaw:float):
 							piece(body,Vector3(0.97,0.91,0.17),Vector3(x,y,0),"ae6236")
 					piece(body,Vector3(0.26,0.08,0.30),Vector3(0.22,0,0),"ffc248")
 
+	# Keep transparent glass separate from the opaque frame. Everything else
+	# uses one cached vertex-coloured surface per prop instead of per detail.
+	if kind!="glass":
+		var builder=SurfaceTool.new()
+		builder.begin(Mesh.PRIMITIVE_TRIANGLES)
+		var offset:=0
+		for child in body.get_children():
+			if child is MeshInstance3D:
+				var arrays=child.mesh.get_mesh_arrays()
+				var points:PackedVector3Array=arrays[Mesh.ARRAY_VERTEX]
+				var normals:PackedVector3Array=arrays[Mesh.ARRAY_NORMAL]
+				for j in points.size():
+					builder.set_normal(child.basis*normals[j])
+					builder.set_color(child.material_override.albedo_color)
+					builder.add_vertex(child.transform*points[j])
+				for v in arrays[Mesh.ARRAY_INDEX]: builder.add_index(v+offset)
+				offset+=points.size()
+				child.free()
+		var surface=StandardMaterial3D.new()
+		surface.vertex_color_use_as_albedo=true
+		surface.vertex_color_is_srgb=true
+		builder.set_material(surface)
+		models[kind]=builder.commit()
+		_attach(body,models[kind])
+
+func _attach(parent:Node3D,model:ArrayMesh):
+	var display=MeshInstance3D.new()
+	display.mesh=model
+	display.visibility_range_end=34
+	parent.add_child(display)
+
+func puff(at:Vector3):
+	if not visual: return
+	if not dust:
+		dust=CPUParticles3D.new()
+		dust.emitting=false
+		dust.one_shot=true
+		dust.explosiveness=0.93
+		dust.amount=18
+		dust.lifetime=0.51
+		dust.initial_velocity_min=0.9
+		dust.initial_velocity_max=2.1
+		dust.direction=Vector3.UP
+		dust.spread=76
+		dust.gravity=Vector3.DOWN*2.7
+		dust.scale_amount_min=0.34
+		dust.scale_amount_max=1.35
+		var material=StandardMaterial3D.new()
+		material.vertex_color_use_as_albedo=true
+		material.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
+		material.billboard_mode=BaseMaterial3D.BILLBOARD_ENABLED
+		material.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+		var sprite=QuadMesh.new()
+		sprite.size=Vector2(0.13,0.13)
+		sprite.material=material
+		dust.mesh=sprite
+		dust.color_ramp=Gradient.new()
+		dust.color_ramp.colors=PackedColorArray([Color("ffe5b6b0"),Color("fae2c700")])
+		add_child(dust)
+	dust.position=at
+	dust.restart()
+
 func smash(idx:int):
 	if idx in destroyed: return
 	destroyed.append(idx)
@@ -133,6 +200,7 @@ func smash(idx:int):
 	body.visible=false
 	if not visual: return
 	var kind=body.get_meta("prop")
+	puff(body.position)
 	var shade:String = "37c6fa" if kind in ["pipe","bucket"] else DATA[kind][3]
 	if kind in ["pipe","bucket"]:
 		var puddle=piece(self,Vector3(1.9,0.012,1.9),body.position-Vector3.UP*(DATA[kind][2].y*0.5-0.014),shade,1)

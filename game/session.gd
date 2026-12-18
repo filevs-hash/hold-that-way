@@ -98,8 +98,11 @@ func _sound(kind:String,hero:int,force:float):
 	audio.sound(kind,clampf(force,0.2,1.8))
 	if kind in ["hit","wood","glass","pot","metal","fall","break"]:
 		camera.shake=clampf(force*0.52,0.1,1.0)
+		if kind=="fall":
+			for person in game.movers:
+				if person.hero==hero: game.props.puff(person.position)
 		if profile.options.vibration and OS.has_feature("mobile"): Input.vibrate_handheld(46)
-	if kind in ["grab","drop","throw","fall","hit","special","stuck","spin","grandpa"] or (kind=="run" and hero==1 and game.time-last_speech>18):
+	if kind in ["grab","drop","throw","fall","hit","special","stuck","spin","grandpa"] or (kind=="run" and game.time-last_speech>18):
 		if game.time-last_speech>3.5 or kind in ["grandpa","fall","spin"]:
 			audio.say(hero,kind,profile.data.bonus)
 			last_speech=game.time
@@ -205,6 +208,9 @@ func _present(dt:float):
 	var me=game.movers[slot]
 	audio.intensity(minf(1,me.velocity.length()*0.16+game.danger*0.22))
 	if completed or replay>=0: return
+	if game.time-last_speech>22 and me.velocity.length()<0.2:
+		audio.say(game.movers[1-slot].hero,"wait",profile.data.bonus)
+		last_speech=game.time
 	var target:Vector3=game.waypoint-game.cargo.position if me.held else game.handle(me)-me.position
 	target=target.rotated(Vector3.UP,-camera.yaw)
 	var hint=game.hint

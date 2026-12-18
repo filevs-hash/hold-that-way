@@ -250,6 +250,8 @@ func pose(delta:float, speed:float, left:Vector3, right:Vector3, action:String):
 		wrist.z -= run*_pace*0.121
 		wrist += _jump*Vector3(s*0.212,0.394,-0.181)
 		wrist = wrist.lerp(Vector3(shoulder.x+s*0.062,0.099+0.077*maxf(0,-s*cos(_step)),shoulder.z-0.226+s*beat*0.164),_crawl)
+		if action == "despair":
+			wrist = bones[4].origin+Vector3(s*0.28,0.065+0.026*gesture,-0.05)
 		if dance: wrist = shoulder+Vector3(0.243*s,flourish*s*0.494,-0.302)
 		if action == "special":
 			wrist = shoulder+Vector3(0.128*s,-0.114,0.453 if _id == 0 else -0.72)

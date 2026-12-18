@@ -34,6 +34,14 @@ func run():
 	root.push_input(key,true)
 	await capture("carry",9)
 	print("Grabbed: ",app.session.game.grips)
+	if "results" in OS.get_cmdline_user_args():
+		# Reproduce the report from an actual saved automated delivery.
+		var file=FileAccess.open(output.path_join("report.dat"),FileAccess.READ)
+		if file:
+			app.menu.report=file.get_var()
+			app.session.hud.hide()
+			app.menu.show_page("results")
+			await capture("results",10)
 	if "all" in OS.get_cmdline_user_args():
 		app.home()
 		for page in ["heroes","badges","settings","guide","records","friends","wardrobe"]:
@@ -43,6 +51,10 @@ func run():
 			app.menu.level=15*world
 			app.start_solo(0)
 			await capture("world"+str(world),8)
+			if not app.session.game.result.is_empty():
+				push_error("Unexpected impact at map load")
+				quit(1)
+				return
 	app.queue_free()
 	await create_timer(0.28).timeout
 	quit()

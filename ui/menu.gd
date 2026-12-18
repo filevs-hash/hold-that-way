@@ -476,7 +476,7 @@ func _results(col):
 	if r.mode==2: title+="    •    Серия "+str(app.streak)
 	_title(col,title,false)
 	var top=_row(col)
-	_label(top,("★".repeat(r.stars)+"☆".repeat(3-r.stars)) if ok else "Нова смяна?",31,GOLD)
+	_label(top,("%d / 3 звезди"%r.stars) if ok else "Нова смяна?",28,GOLD)
 	_label(top,Rules.pretty(r.time)+"  /  "+Rules.pretty(r.limit),22)
 	_label(top,"%d%% здраве   •   +%d монети"%[roundi(r.health),r.coins],20,MINT)
 	if r.mode==1 and ok:
@@ -486,10 +486,16 @@ func _results(col):
 	_label(crew,"Комисия по вината",22,GOLD)
 	for i in 2:
 		var p=r.people[i]
-		var name_text=app.session.game.config.players[i].name
+		var name_text=app.session.game.config.players[i].name.left(16)
 		_label(crew,"%s    •    %d%% вина"%[name_text,r.blame if i==0 else 100-r.blame],19,MINT)
 		_label(crew,"%d м  •  %d падания  •  %d изпускания"%[roundi(p.metres),p.falls,p.drops],17)
 	_label(crew,r.reason if r.reason!="" else "И двамата отричат.",16,DIM)
+	var reaction=_column(body,0)
+	var portrait=preload("res://ui/foreman.gd").new()
+	reaction.add_child(portrait)
+	var loss=(150 if ok else 0)<r.bill
+	portrait.setup(loss)
+	_label(reaction,"Шефът",17,ORANGE if loss else MINT)
 	var bill=_column(body,4)
 	_label(bill,"Фактура   •   %d счупени вещи"%r.broken,21,GOLD)
 	_label(bill,"Доставка     +%d €"%(150 if ok else 0),18)

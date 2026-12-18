@@ -1,0 +1,55 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS Home, 4 actors
+PASS Layout heroes
+PASS Layout settings
+PASS Layout guide
+PASS Layout records
+PASS Layout badges
+PASS Layout friends
+PASS Layout wardrobe
+PASS Layout free
+PASS Start free hands
+PASS Both grips, AI lifts sofa
+PASS Two movers translate load
+PASS Twist in both hands
+PASS Raising
+PASS Swap
+PASS Paired throw
+PASS Solo pause
+PASS Recovery
+PASS Replay starts
+PASS Replay restored
+PASS Saved progress, badges and leaderboard
+PASS Results
+PASS Wardrobe
+PASS Next level
+PASS Special Бай Гунди
+PASS Dash
+PASS Physical fall 0
+PASS Get up 0
+PASS Special Бат Дидо
+PASS Dash
+PASS Physical fall 1
+PASS Get up 1
+PASS Special Жоро Антената
+PASS Long reach
+PASS Physical fall 2
+PASS Get up 2
+PASS Special Киро Клечката
+PASS Sneak
+PASS Physical fall 3
+PASS Get up 3
+PASS No spawn impact 0
+PASS No spawn impact 1
+PASS No spawn impact 2
+PASS No spawn impact 3
+PASS No spawn impact 4
+PASS No spawn impact 5
+PASS No spawn impact 6
+PASS Sandbox gravity
+PASS Place crate
+PASS Change load
+PASS Chaos start
+PASS Chaos end
+Gameplay tests: 52 passed, 0 failed
