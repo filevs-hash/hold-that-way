@@ -197,7 +197,7 @@ func break_one(idx:int,person):
 	if time-last_slam<0.7: danger=4.5
 	last_slam=time
 
-func smash(person,radius:float,count:int) -> bool:
+func smash(person,radius:float,count:int,culprit=null) -> bool:
 	var found=false
 	for body in props.bodies:
 		if body.collision_layer==0: continue
@@ -205,7 +205,7 @@ func smash(person,radius:float,count:int) -> bool:
 		var half:Vector3=Props.DATA[body.get_meta("prop")][2]*0.5
 		if point.distance_to(point.clamp(-half,half))<radius:
 			found=true
-			break_one(body.get_meta("id"),person)
+			break_one(body.get_meta("id"),culprit if culprit else person)
 			count-=1
 			if count<=0: break
 	return found
@@ -350,7 +350,7 @@ func _add_crate(pos:Vector3):
 func _interact(p):
 	if smash(p,1.6,2 if thick else 1): return
 	if p.held:
-		if smash(cargo,1.6,1): return
+		if smash(cargo,1.6,1,p): return
 		p.grip_z=0.0 if p.grip_z>0.1 else 0.26
 		announce("Хватът е сменен")
 	else:
